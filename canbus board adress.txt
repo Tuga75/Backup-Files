@@ -1,0 +1,129 @@
+FYSETC-ERB/V2.0 ------------------- UUID: 36889d81ddc1 
+ebb-sb-rp2040 v1.2.1---------------UUID: a99f57d2c3e7
+mmx-Ebb42--------------------------UUID: b225b0c8c8ec
+
+Fly D5------------------------------UUID:790675637888
+
+################################################################################################
+
+
+
+Flash Klipper BIGTREETECH EBB42 CAN V1.1 ( MMX )
+
+cd ~/klipper/ make menuconfig
+
+[*] Enable extra low-level configuration options
+ Micro-controller Architecture (STMicroelectronics STM32) ---> 
+Processor model (STM32G0B1) ---> 
+Bootloader offset (No bootloader) ---> 
+Clock Reference (8 MHz crystal) ---> 
+ If using CANBus communication Communication interface (CAN bus (on PB0/PB1)) ---> 
+(1000000) CAN bus speed
+When the configuration is completed, type 'q' to exit 
+the configuration interface. Select "Yes" when asked whether to save the configuration
+make clean
+make
+
+----------------------------------------------------------------------------------------
+Flash Klipper UPDATE(VIA KATAPULT)
+
+Find the UUID of your board:
+pi@BiquB1Prusa:~/klipper $ ~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0
+pi@BiquB1Prusa:~/katapult/scripts $ python3 flash_can.py -i can0 -f ~/klipper/out/klipper.bin -u b225b0c8c8ec
+
+
+
+
+################################################################################################################
+
+
+Flash Klipper ebb-sb-rp2040 v1.2.1
+
+cd ~/klipper/ make menuconfig
+
+[*] Enable extra low-level configuration  
+optionsMicro-controller Architecture    (Raspberry Pi RP2040) --->
+ If Katapult is used Bootloader offset (16KiB bootloader)  ---> 
+If USB communication on Type-C is used    Communication interface (USB)  ---> 
+If CAN-Bus communication is used Communication interface (CAN bus )  ---> 
+(4) CAN RX gpio number    (5) CAN TX gpio number    (1000000) CAN bus speed 2.) 
+Press 'q' to exit, and "Yes" 
+when asked to save the configuration. 3.) 
+Run make to compile firmware, "klipper. bin" 
+file will be generated in home/pi/klipper/out folder when make is finished, download it onto your computer using the SSH application.
+
+FIRMWARE UPDATE(VIA KATAPULT)
+
+2. Run: cd katapult
+        cd scripts
+
+then run: python3 flash_can.py -i can0 -q
+
+3. Run: python3 flash_can.py -i can0 -f ~/klipper/out/klipper.bin -u a99f57d2c3e7
+
+----------------------------------------------------------------------------------------------------------------------------------
+Flash Klipper----FYSETC-ERB/V2.0 
+
+cd ~/klipper/ make menuconfig
+[*] Enable extra low-level configuration 
+optionsMicro-controller Architecture    (Raspberry Pi RP2040) --->
+If Katapult is used Bootloader offset (16KiB bootloader)  ---> 
+CAN-Bus communication is used Communication interface (CAN bus )  ---> 
+(4) CAN RX gpio number    (5) CAN TX gpio number    (1000000) CAN bus speed 2.)
+Press 'q' to exit, and "Yes" 
+when asked to save the configuration. 3.) 
+FIRMWARE UPDATE(VIA KATAPULT)
+
+2. Run: cd katapult
+        cd scripts
+
+then run: python3 flash_can.py -i can0 -q
+
+3. Run: python3 flash_can.py -i can0 -f ~/klipper/out/klipper.bin -u 36889d81ddc1
+
+
+###########################################################################################
+
+
+
+
+
+
+
+Steps to Configure /etc/network/interfaces.d/can0
+Check for the Directory & Create if Needed:
+bash
+sudo mkdir -p /etc/network/interfaces.d/
+This command creates the directory if it doesn't exist, preventing errors.
+Create & Edit the can0 File:
+bash
+sudo nano /etc/network/interfaces.d/can0
+
+allow-hotplug can0
+iface can0 can static
+    bitrate 1000000
+    up ifconfig $IFACE txqueuelen 128
+----------------------------------------------------------
+
+SBC
+Interface einrichten
+Achtung : die Bitrate von 1000000 muss auch in der Board Firmware eingestellt werden!
+sudo nano /etc/network/interfaces.d/can0
+folgendes eintragen, speichern und mit STRG + x, dann Y, dann Enter beenden
+auto can0 
+iface can0 can static 
+    bitrate 1000000 
+    up ifconfig $IFACE txqueuelen 1024
+-------------------------------------------------------------
+
+raspberry Pi
+
+SSH warning - WARNING: REMOTE HOST IDENTIFICATION HAS CHANGE
+
+ssh-keygen -R {RPi-IP-Address}
+
+
+raspi-config
+sudo apt update
+sudo apt install git
+
